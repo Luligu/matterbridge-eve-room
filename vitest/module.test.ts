@@ -119,7 +119,7 @@ describe('TestPlatform', () => {
   it('should execute the commandHandlers', async () => {
     expect(testPlatform.room).toBeDefined();
     if (!testPlatform.room) return;
-    expect(Object.keys(testPlatform.room.behaviors.supported)).toHaveLength(9); // ["descriptor", "matterbridge", "identify", "airQuality", "totalVolatileOrganicCompoundsConcentrationMeasurement", "temperatureMeasurement", "relativeHumidityMeasurement", "powerSource", "eveHistory"]
+    expect(testPlatform.room.getAllClusterServerNames()).toHaveLength(9); // ["descriptor", "matterbridge", "identify", "airQuality", "totalVolatileOrganicCompoundsConcentrationMeasurement", "temperatureMeasurement", "relativeHumidityMeasurement", "powerSource", "eveHistory"]
 
     await testPlatform.room.executeCommandHandler('identify', { identifyTime: 5 }, 'identify', {} as any, testPlatform.room);
     await testPlatform.room.executeCommandHandler(
